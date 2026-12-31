@@ -1,0 +1,13 @@
+timestamp,leader_wallet,market_id,category,side,leader_price,shares,outcome,exit_type,leader_exit_price
+2026-11-01T10:00:00Z,0xleaderA,mkt-001,politics,YES,0.52,100,1,sell,0.60
+2026-11-01T11:00:00Z,0xleaderA,mkt-002,sports,YES,0.60,100,0,,
+2026-11-01T12:00:00Z,0xleaderB,mkt-003,crypto,YES,0.45,100,1,merge,
+2026-11-02T09:00:00Z,0xleaderA,mkt-004,politics,NO,0.40,100,1,,
+2026-11-02T10:00:00Z,0xleaderB,mkt-005,finance,YES,0.55,100,0,merge,
+2026-11-02T11:00:00Z,0xleaderA,mkt-006,sports,YES,0.70,100,1,sell,0.78
+2026-11-03T09:00:00Z,0xleaderB,mkt-007,crypto,YES,0.30,100,0,,
+2026-11-03T10:00:00Z,0xleaderA,mkt-008,politics,YES,0.50,100,1,,
+2026-11-03T11:00:00Z,0xleaderB,mkt-009,geopolitics,YES,0.62,100,,merge,
+2026-11-04T09:00:00Z,0xleaderA,mkt-010,sports,NO,0.48,100,0,,
+2026-11-04T10:00:00Z,0xleaderB,mkt-011,finance,YES,0.58,100,1,sell,0.65
+2026-11-04T11:00:00Z,0xleaderA,mkt-012,politics,YES,0.65,100,0,,

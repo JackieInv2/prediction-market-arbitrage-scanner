@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+results/*.csv
+# Never commit credentials, keys, wallets, or .env files.
+.env
+*.pem
+*.key

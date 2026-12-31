@@ -1,0 +1,46 @@
+# Risk + synthesis config — PAPER ONLY. Tighten, never loosen without a
+# written reason. Values are the researched defaults from
+# ~/workspace/research_notes/prediction-market-strategies/synthesized-strategy.md
+# (Mimic Trader, Jia et al., POLBOTS, Synpath). This file is documentation +
+# defaults; the CLI currently takes risk values as flags
+# (see scripts/run_backtest.py). A YAML loader is a TODO.
+bankroll_usd: 1000
+max_per_trade_pct: 0.01        # 1% default; hard cap 2% in config.py
+daily_loss_cap_pct: 0.03       # was 0.05 — Mimic Trader 3% daily-loss breaker
+max_per_leader_pct: 0.05       # was 0.10 — Mimic Trader per-trader 5%
+max_per_market_pct: 0.08       # was 0.20 — Mimic Trader per-market 8%
+drawdown_pause_pct: 0.08       # was 0.10 — Mimic Trader 8% peak-drawdown halt
+max_slippage_cents: 5.0        # was 3.0 — copy price cap: leader price +5c (Jia et al.)
+
+backtest:
+  drift_cents: 2.0             # copier price = leader price + 2c (1-2 min lag)
+  copy_tool_fee_pct: 0.0       # set 0.005 for the copy leg (0.5%/trade tool fee)
+  venue: polymarket
+
+# Unified synthesized strategy (strategies/unified.py) — leg caps are
+# maximum exposure per leg and sum to 100% of bankroll.
+synthesis:
+  leg_cap_arb_pct: 0.50         # NegRisk/combinatorial arb (core, abstain-by-default)
+  leg_cap_maker_pct: 0.25       # maker / liquidity provision
+  leg_cap_directional_pct: 0.15 # calibrated directional only
+  leg_cap_copy_pct: 0.10        # selective slow copy (smallest leg)
+  kelly_fraction: 0.25          # quarter-Kelly; half-Kelly max, only after 50+ settled trades
+  kelly_min_settled_trades: 50
+  resolution_blackout_hours: 24
+  min_entry_price: 0.05
+  max_entry_price: 0.95
+  min_longshot_buy_price: 0.10  # never buy <10c as a taker (Burgi et al.)
+  staleness_max_seconds: 12
+  stale_exit_hours: 48
+  arb_min_net_gap_cents: 2.0    # Synpath: >=2c net after fees
+  arb_min_gross_gap_cents: 3.0  # ~3c gross needed at 50c for a two-leg taker trade
+  maker_max_spread_cents: 2.0
+  maker_min_volume_24h: 1000
+  copy_max_premium_cents: 5.0
+  copy_tool_fee_pct: 0.005
+  copy_max_uncopyable_exit_rate: 0.20
+  copy_leader_drawdown_pause_pct: 0.10
+  news_gap_min_bp: 200
+  news_taker_blackout_minutes: 5.0
+  kill_min_settled_trades: 50
+  kill_max_best_trade_share: 0.50

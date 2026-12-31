@@ -1,0 +1,4 @@
+requests>=2.31
+# Everything else is Python stdlib (unittest, csv, argparse, dataclasses).
+# PyYAML is intentionally NOT required in v0.1 — config.yaml is
+# documentation + defaults; the CLI takes values as flags.
